@@ -1,0 +1,171 @@
+<!doctype html><html><head><meta charset="utf-8">
+<title>unknown</title><style>
+:root { color-scheme: light; }
+body { font-family: sans-serif; max-width: 55rem; margin: 1.5rem auto;
+       padding: 0 1.2rem; line-height: 1.55; color: #1f2328; }
+a { color: #0969da; }
+code, pre { font-family: ui-monospace, monospace; font-size: 0.92em; }
+code { background: #eff1f3; border-radius: 4px; padding: .1em .35em; }
+pre { background: #f6f8fa; padding: .9em 1.1em; border-radius: 8px;
+      overflow-x: auto; border: 1px solid #d0d7de; }
+h1, h2 { border-bottom: 1px solid #d8dee4; padding-bottom: .25em; }
+table { border-collapse: collapse; } td, th { border: 1px solid #d0d7de;
+      padding: .35em .6em; } img { max-width: 100%; }
+nav.up { font-size: .9em; margin-bottom: 1.2em; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill,minmax(22rem,1fr)); gap: 1rem; }
+.card { border: 1px solid #d0d7de; border-radius: 10px; padding: 1rem 1.2rem; }
+.card h3 { margin: 0 0 .3em; }
+.card p { margin: 0; color: #57606a; font-size: .95em; }
+ul.idx { list-style: none; padding-left: 0; }
+ul.idx li { padding: .15em 0; }
+ul.idx a.dir { font-weight: 600; }
+pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.codehilite .hll { background-color: #ffffcc }
+.codehilite { background: #f0f0f0; }
+.codehilite .c { color: #60A0B0; font-style: italic } /* Comment */
+.codehilite .err { border: 1px solid #F00 } /* Error */
+.codehilite .k { color: #007020; font-weight: bold } /* Keyword */
+.codehilite .o { color: #666 } /* Operator */
+.codehilite .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+.codehilite .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+.codehilite .cp { color: #007020 } /* Comment.Preproc */
+.codehilite .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+.codehilite .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+.codehilite .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+.codehilite .gd { color: #A00000 } /* Generic.Deleted */
+.codehilite .ge { font-style: italic } /* Generic.Emph */
+.codehilite .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.codehilite .gr { color: #F00 } /* Generic.Error */
+.codehilite .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.codehilite .gi { color: #00A000 } /* Generic.Inserted */
+.codehilite .go { color: #888 } /* Generic.Output */
+.codehilite .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+.codehilite .gs { font-weight: bold } /* Generic.Strong */
+.codehilite .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.codehilite .gt { color: #04D } /* Generic.Traceback */
+.codehilite .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+.codehilite .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+.codehilite .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+.codehilite .kp { color: #007020 } /* Keyword.Pseudo */
+.codehilite .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+.codehilite .kt { color: #902000 } /* Keyword.Type */
+.codehilite .m { color: #40A070 } /* Literal.Number */
+.codehilite .s { color: #4070A0 } /* Literal.String */
+.codehilite .na { color: #4070A0 } /* Name.Attribute */
+.codehilite .nb { color: #007020 } /* Name.Builtin */
+.codehilite .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+.codehilite .no { color: #60ADD5 } /* Name.Constant */
+.codehilite .nd { color: #555; font-weight: bold } /* Name.Decorator */
+.codehilite .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+.codehilite .ne { color: #007020 } /* Name.Exception */
+.codehilite .nf { color: #06287E } /* Name.Function */
+.codehilite .nl { color: #002070; font-weight: bold } /* Name.Label */
+.codehilite .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+.codehilite .nt { color: #062873; font-weight: bold } /* Name.Tag */
+.codehilite .nv { color: #BB60D5 } /* Name.Variable */
+.codehilite .ow { color: #007020; font-weight: bold } /* Operator.Word */
+.codehilite .w { color: #BBB } /* Text.Whitespace */
+.codehilite .mb { color: #40A070 } /* Literal.Number.Bin */
+.codehilite .mf { color: #40A070 } /* Literal.Number.Float */
+.codehilite .mh { color: #40A070 } /* Literal.Number.Hex */
+.codehilite .mi { color: #40A070 } /* Literal.Number.Integer */
+.codehilite .mo { color: #40A070 } /* Literal.Number.Oct */
+.codehilite .sa { color: #4070A0 } /* Literal.String.Affix */
+.codehilite .sb { color: #4070A0 } /* Literal.String.Backtick */
+.codehilite .sc { color: #4070A0 } /* Literal.String.Char */
+.codehilite .dl { color: #4070A0 } /* Literal.String.Delimiter */
+.codehilite .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+.codehilite .s2 { color: #4070A0 } /* Literal.String.Double */
+.codehilite .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+.codehilite .sh { color: #4070A0 } /* Literal.String.Heredoc */
+.codehilite .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+.codehilite .sx { color: #C65D09 } /* Literal.String.Other */
+.codehilite .sr { color: #235388 } /* Literal.String.Regex */
+.codehilite .s1 { color: #4070A0 } /* Literal.String.Single */
+.codehilite .ss { color: #517918 } /* Literal.String.Symbol */
+.codehilite .bp { color: #007020 } /* Name.Builtin.Pseudo */
+.codehilite .fm { color: #06287E } /* Name.Function.Magic */
+.codehilite .vc { color: #BB60D5 } /* Name.Variable.Class */
+.codehilite .vg { color: #BB60D5 } /* Name.Variable.Global */
+.codehilite .vi { color: #BB60D5 } /* Name.Variable.Instance */
+.codehilite .vm { color: #BB60D5 } /* Name.Variable.Magic */
+.codehilite .il { color: #40A070 } /* Literal.Number.Integer.Long */</style></head><body>
+<nav class="up"><a href="../index.html">&#11013;&#65039; up one level</a> &nbsp;|&nbsp; <a href="../index.html">&#127968; all references</a></nav>
+<h1 id="no-idea-what-im-looking-at">No idea what I'm looking at?</h1>
+<p>Every category guide assumes you know roughly what you have. If you
+don't, triage first — 90 seconds, then follow the arrow.</p>
+<h2 id="triage-run-these-on-the-file">Triage (run these on the file)</h2>
+<div class="codehilite"><pre><span></span><code>file<span class="w"> </span>THING<span class="w">                  </span><span class="c1"># what is it, really?</span>
+exiftool<span class="w"> </span>THING<span class="w">              </span><span class="c1"># metadata: author, software, history</span>
+strings<span class="w"> </span>THING<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-50<span class="w">     </span><span class="c1"># readable fragments: URLs, flag format, hints</span>
+binwalk<span class="w"> </span>THING<span class="w">               </span><span class="c1"># other files glued inside?</span>
+</code></pre></div>
+
+<h2 id="then-follow-the-type">Then follow the type</h2>
+<table>
+<thead>
+<tr>
+<th><code>file</code> says</th>
+<th>Probably</th>
+<th>Go to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTML, or you have a URL</td>
+<td>web</td>
+<td><a href="web.html">web</a></td>
+</tr>
+<tr>
+<td>ELF executable, "not stripped"</td>
+<td>could be pwn <em>or</em> reversing</td>
+<td>try <a href="reversing.html">reversing</a> first; remote port → <a href="pwn.html">pwn</a></td>
+</tr>
+<tr>
+<td>pcap / network capture</td>
+<td>forensics</td>
+<td><a href="forensics.html">forensics</a></td>
+</tr>
+<tr>
+<td>PNG/JPG/BMP/MP3/WAV</td>
+<td>stego</td>
+<td><a href="stego.html">stego</a></td>
+</tr>
+<tr>
+<td>ZIP / tar / disk image</td>
+<td>forensics (extract, repeat triage on contents)</td>
+<td><a href="forensics.html">forensics</a></td>
+</tr>
+<tr>
+<td>Certificates / keys (.pem, .p12)</td>
+<td>crypto</td>
+<td><a href="crypto.html">crypto</a></td>
+</tr>
+<tr>
+<td>Text that looks like gibberish</td>
+<td>crypto (encoding/cipher) or misc</td>
+<td><a href="crypto.html">crypto</a>, <a href="misc.html">misc</a></td>
+</tr>
+<tr>
+<td>A login/SSH prompt</td>
+<td>recon → web</td>
+<td><a href="recon.html">recon</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="still-stuck">Still stuck?</h2>
+<ul>
+<li>Re-read the challenge text — hints are almost always there
+  (category name, points, weird words)</li>
+<li>If you have <em>access already</em> but need more: <a href="privesc.html">privesc</a></li>
+</ul>
+<h2 id="where-to-look">Where to look</h2>
+<ul>
+<li><a href="../hacktricks/src/generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/index.html">File-type tricks (all formats)</a></li>
+<li><a href="../hacktricks/src/generic-methodologies-and-resources/basic-forensic-methodology/index.html">Basic forensic methodology</a></li>
+</ul>
+</body></html>

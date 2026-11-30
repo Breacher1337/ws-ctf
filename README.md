@@ -1,7 +1,7 @@
 # ws-ctf
 
 Offline CTF field manual: one start page, one mini-guide per problem
-category (web, pwn, crypto, reversing, forensics, stego, privesc, recon).
+category.
 
 Each guide: recognition cues → first moves (commands) → tools → where to
 look in the reference libraries.
