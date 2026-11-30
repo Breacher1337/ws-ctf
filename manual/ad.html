@@ -1,0 +1,167 @@
+<!doctype html><html><head><meta charset="utf-8">
+<title>ad</title><style>
+:root { color-scheme: light; }
+body { font-family: sans-serif; max-width: 55rem; margin: 1.5rem auto;
+       padding: 0 1.2rem; line-height: 1.55; color: #1f2328; }
+a { color: #0969da; }
+code, pre { font-family: ui-monospace, monospace; font-size: 0.92em; }
+code { background: #eff1f3; border-radius: 4px; padding: .1em .35em; }
+pre { background: #f6f8fa; padding: .9em 1.1em; border-radius: 8px;
+      overflow-x: auto; border: 1px solid #d0d7de; }
+h1, h2 { border-bottom: 1px solid #d8dee4; padding-bottom: .25em; }
+table { border-collapse: collapse; } td, th { border: 1px solid #d0d7de;
+      padding: .35em .6em; } img { max-width: 100%; }
+nav.up { font-size: .9em; margin-bottom: 1.2em; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill,minmax(22rem,1fr)); gap: 1rem; }
+.card { border: 1px solid #d0d7de; border-radius: 10px; padding: 1rem 1.2rem; }
+.card h3 { margin: 0 0 .3em; }
+.card p { margin: 0; color: #57606a; font-size: .95em; }
+ul.idx { list-style: none; padding-left: 0; }
+ul.idx li { padding: .15em 0; }
+ul.idx a.dir { font-weight: 600; }
+pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.codehilite .hll { background-color: #ffffcc }
+.codehilite { background: #f0f0f0; }
+.codehilite .c { color: #60A0B0; font-style: italic } /* Comment */
+.codehilite .err { border: 1px solid #F00 } /* Error */
+.codehilite .k { color: #007020; font-weight: bold } /* Keyword */
+.codehilite .o { color: #666 } /* Operator */
+.codehilite .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+.codehilite .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+.codehilite .cp { color: #007020 } /* Comment.Preproc */
+.codehilite .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+.codehilite .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+.codehilite .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+.codehilite .gd { color: #A00000 } /* Generic.Deleted */
+.codehilite .ge { font-style: italic } /* Generic.Emph */
+.codehilite .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.codehilite .gr { color: #F00 } /* Generic.Error */
+.codehilite .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.codehilite .gi { color: #00A000 } /* Generic.Inserted */
+.codehilite .go { color: #888 } /* Generic.Output */
+.codehilite .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+.codehilite .gs { font-weight: bold } /* Generic.Strong */
+.codehilite .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.codehilite .gt { color: #04D } /* Generic.Traceback */
+.codehilite .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+.codehilite .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+.codehilite .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+.codehilite .kp { color: #007020 } /* Keyword.Pseudo */
+.codehilite .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+.codehilite .kt { color: #902000 } /* Keyword.Type */
+.codehilite .m { color: #40A070 } /* Literal.Number */
+.codehilite .s { color: #4070A0 } /* Literal.String */
+.codehilite .na { color: #4070A0 } /* Name.Attribute */
+.codehilite .nb { color: #007020 } /* Name.Builtin */
+.codehilite .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+.codehilite .no { color: #60ADD5 } /* Name.Constant */
+.codehilite .nd { color: #555; font-weight: bold } /* Name.Decorator */
+.codehilite .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+.codehilite .ne { color: #007020 } /* Name.Exception */
+.codehilite .nf { color: #06287E } /* Name.Function */
+.codehilite .nl { color: #002070; font-weight: bold } /* Name.Label */
+.codehilite .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+.codehilite .nt { color: #062873; font-weight: bold } /* Name.Tag */
+.codehilite .nv { color: #BB60D5 } /* Name.Variable */
+.codehilite .ow { color: #007020; font-weight: bold } /* Operator.Word */
+.codehilite .w { color: #BBB } /* Text.Whitespace */
+.codehilite .mb { color: #40A070 } /* Literal.Number.Bin */
+.codehilite .mf { color: #40A070 } /* Literal.Number.Float */
+.codehilite .mh { color: #40A070 } /* Literal.Number.Hex */
+.codehilite .mi { color: #40A070 } /* Literal.Number.Integer */
+.codehilite .mo { color: #40A070 } /* Literal.Number.Oct */
+.codehilite .sa { color: #4070A0 } /* Literal.String.Affix */
+.codehilite .sb { color: #4070A0 } /* Literal.String.Backtick */
+.codehilite .sc { color: #4070A0 } /* Literal.String.Char */
+.codehilite .dl { color: #4070A0 } /* Literal.String.Delimiter */
+.codehilite .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+.codehilite .s2 { color: #4070A0 } /* Literal.String.Double */
+.codehilite .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+.codehilite .sh { color: #4070A0 } /* Literal.String.Heredoc */
+.codehilite .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+.codehilite .sx { color: #C65D09 } /* Literal.String.Other */
+.codehilite .sr { color: #235388 } /* Literal.String.Regex */
+.codehilite .s1 { color: #4070A0 } /* Literal.String.Single */
+.codehilite .ss { color: #517918 } /* Literal.String.Symbol */
+.codehilite .bp { color: #007020 } /* Name.Builtin.Pseudo */
+.codehilite .fm { color: #06287E } /* Name.Function.Magic */
+.codehilite .vc { color: #BB60D5 } /* Name.Variable.Class */
+.codehilite .vg { color: #BB60D5 } /* Name.Variable.Global */
+.codehilite .vi { color: #BB60D5 } /* Name.Variable.Instance */
+.codehilite .vm { color: #BB60D5 } /* Name.Variable.Magic */
+.codehilite .il { color: #40A070 } /* Literal.Number.Integer.Long */</style></head><body>
+<nav class="up"><a href="../index.html">&#11013;&#65039; up one level</a> &nbsp;|&nbsp; <a href="../index.html">&#127968; all references</a></nav>
+<h1 id="active-directory-boxes">Active Directory boxes</h1>
+<h2 id="is-this-my-problem">Is this my problem?</h2>
+<p>The box is Windows and speaks domain protocols: ports 88 (Kerberos),
+389/636 (LDAP), 445 (SMB), 139, sometimes 5985/5986 (WinRM). You see
+usernames in <code>DOMAIN\user</code> form, or there's mention of shares, GPOs,
+service accounts.</p>
+<h2 id="first-moves">First moves</h2>
+<ol>
+<li>Confirm it's a domain and find its name:</li>
+</ol>
+<p><code>sh
+   nmap -p 88,135,139,389,445,464,636,3268,5985 -sV -sC TARGET
+   nmap -p 389 --script ldap-rootdse TARGET     # the root DN tells you the domain</code></p>
+<ol start="2">
+<li>Enumerate SMB with the tools you have:</li>
+</ol>
+<p><code>sh
+   nmap -p 445 --script smb-enum-shares TARGET  # anonymous share list
+   smbclient -L //TARGET -N                     # null session
+   smbclient //TARGET/share -N                  # enter a share, try: recurse; ls</code></p>
+<ol start="3">
+<li>Got a valid user? That changes everything — check shares again with
+   creds (<code>smbclient -L //TARGET -U 'DOMAIN\user'</code>), try password reuse
+   on WinRM/SSH.</li>
+<li>Kerberos on 88 with a username → AS-REP roasting territory (needs
+   impacket — see gaps below).</li>
+</ol>
+<h2 id="your-tools">Your tools</h2>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>nmap SMB/LDAP scripts</td>
+<td>enumeration without extra installs</td>
+</tr>
+<tr>
+<td>smbclient</td>
+<td>browse and pull files from shares</td>
+</tr>
+<tr>
+<td>python (impacket once installed)</td>
+<td>the whole AD attack toolkit</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Not on this laptop:</strong> impacket (GetUserSPNs, secretsdump, psexec),
+netexec/crackmapexec, kerbrute. Install when you get serious about AD:</p>
+<div class="codehilite"><pre><span></span><code>yay<span class="w"> </span>-S<span class="w"> </span>--needed<span class="w"> </span>impacket<span class="w"> </span>netexec<span class="w">   </span><span class="c1"># AUR</span>
+</code></pre></div>
+
+<h2 id="where-to-look">Where to look</h2>
+<ul>
+<li><a href="../hacktricks/src/windows-hardening/active-directory-methodology/README.html">HackTricks AD methodology (start here)</a></li>
+<li><a href="../hacktricks/src/windows-hardening/active-directory-methodology/index.html">Kerberos attacks</a></li>
+<li><a href="../hacktricks/src/generic-hacking/brute-force.html">Password guessing / spraying</a></li>
+<li>Once you're in: <a href="privesc.html">privesc</a> guide, then
+  <a href="../hacktricks/src/windows-hardening/index.html">HackTricks Windows privesc</a></li>
+</ul>
+<h2 id="online-versions">Online versions</h2>
+<p>These work when you have internet; the links above work offline.</p>
+<ul>
+<li>HackTricks AD: https://cloud.hacktricks.xyz/windows-hardening/active-directory-methodology</li>
+<li>netexec docs: https://netexec.wiki/</li>
+</ul>
+</body></html>

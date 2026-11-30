@@ -162,8 +162,11 @@ binwalk<span class="w"> </span>THING<span class="w">               </span><span 
 <li>Re-read the challenge text — hints are almost always there
   (category name, points, weird words)</li>
 <li>Last resort before deep analysis — the flag is often in plaintext
-  somewhere in the file or dump:
-<pre><code>grep -aoE '(flag|ctf|FLAG|CTF)\{[^}]{0,200}\}' THING</code></pre></li>
+  somewhere in the file or dump:</li>
+</ul>
+<p><code>sh
+  grep -aoE '(flag|ctf|FLAG|CTF)\{[^}]{0,200}\}' THING</code></p>
+<ul>
 <li>If you have <em>access already</em> but need more: <a href="privesc.html">privesc</a></li>
 <li>No progress for 45 minutes: <a href="stuck.html">stuck protocol</a></li>
 </ul>
