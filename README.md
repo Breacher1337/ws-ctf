@@ -2,8 +2,9 @@
 
 CTF field manual: one start page, one mini-guide per problem category.
 
-Guides: unknown (triage), web, pwn, crypto, reversing, forensics,
-stego, privesc, recon, misc, and a tools inventory.
+Guides: unknown (triage), web, pwn, crypto, cracking, reversing,
+forensics, stego, privesc, shells, recon, misc, stuck, and a tools
+inventory.
 
 Each guide: recognition cues → first moves (commands) → tools → where to
 look in the reference libraries. Online versions linked at the bottom of
