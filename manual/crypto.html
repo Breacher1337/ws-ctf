@@ -114,6 +114,37 @@ AES, XOR, hashes, weird encodings, "decrypt this".</p>
    - repeated messages with no padding</li>
 <li>Use the template: <code>~/ctf/templates/crypto_template.py</code>.</li>
 </ol>
+<h2 id="rsa-recipes-copy-paste">RSA recipes (copy-paste)</h2>
+<p>All with the CTF venv: <code>source ~/ctf/.venv/bin/activate</code>.</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># factor n if it's small (or n = p*q with a small factor)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="kn">import</span> <span class="n">factorint</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">factorint</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>            <span class="c1"># gives up after a few seconds if too big</span>
+
+<span class="c1"># e=3 and the message is small -&gt; cube-root attack</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">gmpy2</span><span class="w"> </span><span class="kn">import</span> <span class="n">iroot</span>
+<span class="n">m</span> <span class="o">=</span> <span class="n">iroot</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="mi">3</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>             <span class="c1"># works when m**3 &lt; n (no padding)</span>
+
+<span class="c1"># two ciphertexts, same n, different e (e.g. 3 and 65537)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">Crypto.Util.number</span><span class="w"> </span><span class="kn">import</span> <span class="n">long_to_bytes</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">reduce</span>
+<span class="n">d1</span><span class="p">,</span> <span class="n">d2</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">65537</span>              <span class="c1"># gcd(d1,d2) must be 1</span>
+<span class="c1"># s1*e + s2*f = 1 mod phi — then c = c1^s1 * c2^s2 mod n</span>
+</code></pre></div>
+
+<p>If <code>sympy.factorint</code> chokes, the number is not small: stop factoring,
+go back to the list above (Wiener, common modulus, padding oracles).</p>
+<h2 id="xor-recipes">XOR recipes</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1"># single-byte XOR: brute force and eyeball the readable one</span>
+<span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">256</span><span class="p">):</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="nb">bytes</span><span class="p">(</span><span class="n">c</span> <span class="o">^</span> <span class="n">k</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">data</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">all</span><span class="p">(</span><span class="mi">32</span> <span class="o">&lt;=</span> <span class="n">b</span> <span class="o">&lt;</span> <span class="mi">127</span> <span class="ow">or</span> <span class="n">b</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">13</span><span class="p">)</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">out</span><span class="p">[:</span><span class="mi">40</span><span class="p">]):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">out</span><span class="p">[:</span><span class="mi">80</span><span class="p">])</span>
+</code></pre></div>
+
+<p>Repeating-key XOR: guess the key length first (try common words as
+cribs — "flag", "the", the challenge title) and XOR the ciphertext
+against itself shifted by the key length until bytes drop to <code>\x00</code> —
+that position reveals the key.</p>
 <h2 id="your-tools">Your tools</h2>
 <table>
 <thead>
@@ -143,7 +174,13 @@ AES, XOR, hashes, weird encodings, "decrypt this".</p>
 <ul>
 <li><a href="../hacktricks/src/crypto/index.html">HackTricks crypto (encyclopedia — read the RSA part)</a></li>
 <li><a href="../payloads-all-the-things/JSON%20Web%20Token/README.html">JWT attacks (web tokens)</a></li>
-<li><a href="../payloads-all-the-things/Encoding%20Transformations/README.html">Encoding transformations (payloads)</a></li>
+<li>
+<p><a href="../payloads-all-the-things/Encoding%20Transformations/README.html">Encoding transformations (payloads)</a></p>
+</li>
+<li>
+<p><a href="../hacktricks/src/crypto/ctf-workflow/index.html">HackTricks CTF crypto workflow (case-driven)</a></p>
+</li>
+<li><a href="../hacktricks/src/crypto/public-key/index.html">HackTricks public-key crypto (RSA deep-dive)</a></li>
 </ul>
 <h2 id="online-versions">Online versions</h2>
 <p>These work when you have internet; the links above work offline.</p>
