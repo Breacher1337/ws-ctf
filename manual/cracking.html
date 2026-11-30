@@ -1,0 +1,233 @@
+<!doctype html><html><head><meta charset="utf-8">
+<title>cracking</title><style>
+:root { color-scheme: light; }
+body { font-family: sans-serif; max-width: 55rem; margin: 1.5rem auto;
+       padding: 0 1.2rem; line-height: 1.55; color: #1f2328; }
+a { color: #0969da; }
+code, pre { font-family: ui-monospace, monospace; font-size: 0.92em; }
+code { background: #eff1f3; border-radius: 4px; padding: .1em .35em; }
+pre { background: #f6f8fa; padding: .9em 1.1em; border-radius: 8px;
+      overflow-x: auto; border: 1px solid #d0d7de; }
+h1, h2 { border-bottom: 1px solid #d8dee4; padding-bottom: .25em; }
+table { border-collapse: collapse; } td, th { border: 1px solid #d0d7de;
+      padding: .35em .6em; } img { max-width: 100%; }
+nav.up { font-size: .9em; margin-bottom: 1.2em; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill,minmax(22rem,1fr)); gap: 1rem; }
+.card { border: 1px solid #d0d7de; border-radius: 10px; padding: 1rem 1.2rem; }
+.card h3 { margin: 0 0 .3em; }
+.card p { margin: 0; color: #57606a; font-size: .95em; }
+ul.idx { list-style: none; padding-left: 0; }
+ul.idx li { padding: .15em 0; }
+ul.idx a.dir { font-weight: 600; }
+pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.codehilite .hll { background-color: #ffffcc }
+.codehilite { background: #f0f0f0; }
+.codehilite .c { color: #60A0B0; font-style: italic } /* Comment */
+.codehilite .err { border: 1px solid #F00 } /* Error */
+.codehilite .k { color: #007020; font-weight: bold } /* Keyword */
+.codehilite .o { color: #666 } /* Operator */
+.codehilite .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+.codehilite .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+.codehilite .cp { color: #007020 } /* Comment.Preproc */
+.codehilite .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+.codehilite .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+.codehilite .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+.codehilite .gd { color: #A00000 } /* Generic.Deleted */
+.codehilite .ge { font-style: italic } /* Generic.Emph */
+.codehilite .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.codehilite .gr { color: #F00 } /* Generic.Error */
+.codehilite .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.codehilite .gi { color: #0A0000 } /* Generic.Inserted */
+.codehilite .go { color: #888 } /* Generic.Output */
+.codehilite .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+.codehilite .gs { font-weight: bold } /* Generic.Strong */
+.codehilite .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.codehilite .gt { color: #04D } /* Generic.Traceback */
+.codehilite .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+.codehilite .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+.codehilite .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+.codehilite .kp { color: #007020 } /* Keyword.Pseudo */
+.codehilite .kr { color: #007020 } /* Keyword.Reserved */
+.codehilite .kt { color: #902000; font-weight: bold } /* Keyword.Type */
+.codehilite .m { color: #407070 } /* Literal.Number */
+.codehilite .s { color: #4070A0 } /* Literal.String */
+.codehilite .na { color: #4070A0 } /* Name.Attribute */
+.codehilite .nb { color: #007020 } /* Name.Builtin */
+.codehilite .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+.codehilite .no { color: #60ADD5 } /* Name.Constant */
+.codehilite .nd { color: #555; font-weight: bold } /* Name.Decorator */
+.codehilite .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+.codehilite .ne { color: #007020 } /* Name.Exception */
+.codehilite .nf { color: #06287E } /* Name.Function */
+.codehilite .nl { color: #002070; font-weight: bold } /* Name.Label */
+.codehilite .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+.codehilite .nt { color: #062873; font-weight: bold } /* Name.Tag */
+.codehilite .nv { color: #BB60D5 } /* Name.Variable */
+.codehilite .ow { color: #007020 } /* Operator.Word */
+.codehilite .w { color: #BBB } /* Text.Whitespace */
+.codehilite .mb { color: #407070 } /* Literal.Number.Bin */
+.codehilite .mf { color: #407070 } /* Literal.Number.Float */
+.codehilite .mh { color: #407070 } /* Literal.Number.Hex */
+.codehilite .mi { color: #407070 } /* Literal.Number.Integer */
+.codehilite .mo { color: #407070 } /* Literal.Number.Oct */
+.codehilite .sa { color: #4070A0 } /* Literal.String.Affix */
+.codehilite .sb { color: #4070A0 } /* Literal.String.Backtick */
+.codehilite .sc { color: #4070A0 } /* Literal.String.Char */
+.codehilite .dl { color: #4070A0 } /* Literal.String.Delimiter */
+.codehilite .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+.codehilite .s2 { color: #4070A0 } /* Literal.String.Double */
+.codehilite .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+.codehilite .sh { color: #4070A0 } /* Literal.String.Heredoc */
+.codehilite .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+.codehilite .sx { color: #C65D09 } /* Literal.String.Other */
+.codehilite .sr { color: #235388 } /* Literal.String.Regex */
+.codehilite .s1 { color: #4070A0 } /* Literal.String.Single */
+.codehilite .ss { color: #517918 } /* Literal.String.Symbol */
+.codehilite .bp { color: #007020 } /* Name.Builtin.Pseudo */
+.codehilite .fm { color: #06287E } /* Name.Function.Magic */
+.codehilite .vc { color: #BB60D5 } /* Name.Variable.Class */
+.codehilite .vg { color: #BB60D5 } /* Name.Variable.Global */
+.codehilite .vi { color: #BB60D5 } /* Name.Variable.Instance */
+.codehilite .vm { color: #BB60D5 } /* Name.Variable.Magic */
+.codehilite .il { color: #407070 } /* Literal.Number.Integer.Long */</style></head><body>
+<nav class="up"><a href="../index.html">&#11013;&#65039; up one level</a> &nbsp;|&nbsp; <a href="../index.html">&#127968; all references</a></nav>
+<h1 id="password-credential-cracking">Password &amp; credential cracking</h1>
+<h2 id="is-this-my-problem">Is this my problem?</h2>
+<p>You have a hash, a password-protected file (zip/rar, SSH key, PDF,
+keepass), or a login form with a known username. You need the password
+itself — this page is the standard playbook.</p>
+<h2 id="first-moves">First moves</h2>
+<p>Identify what you're cracking before choosing a tool.</p>
+<p>Raw hash — check the length (hex chars):</p>
+<table>
+<thead>
+<tr>
+<th>Length / shape</th>
+<th>Hash</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>32 hex</td>
+<td>MD5</td>
+</tr>
+<tr>
+<td>40 hex</td>
+<td>SHA1</td>
+</tr>
+<tr>
+<td>64 hex</td>
+<td>SHA256</td>
+</tr>
+<tr>
+<td>starts <code>$1$</code> / <code>$5$</code> / <code>$6$</code></td>
+<td>md5crypt / sha256crypt / sha512crypt (/etc/shadow)</td>
+</tr>
+<tr>
+<td>starts <code>$2y$</code>, ~60 chars</td>
+<td>bcrypt — slow, budget your time</td>
+</tr>
+</tbody>
+</table>
+<p>Password-protected file — each format has a "2john" extractor:</p>
+<pre><code class="language-sh">zip2john protected.zip &gt; z.hash          # then crack z.hash
+ssh2john id_rsa &gt; s.hash                  # script lives in /usr/share/john/
+fcrackzip -u -D -p ~/ctf/wordlists/rockyou.txt protected.zip   # quick path, no john</code></pre>
+<h2 id="the-standard-crack">The standard crack</h2>
+<p><strong>Install first</strong> (see tools page): <code>sudo pacman -S --needed john hashcat fcrackzip</code>.</p>
+<pre><code class="language-sh"># the default: rockyou, straight
+john hash.txt --wordlist=~/ctf/wordlists/rockyou.txt
+hashcat -m 0 hash.txt ~/ctf/wordlists/rockyou.txt   # -m: mode (0=MD5, 1000=md5crypt)
+
+# wrong passwords everywhere? mutate: leetspeak, years, suffixes
+john hash.txt --wordlist=~/ctf/wordlists/rockyou.txt --rules
+
+# site-specific? make a wordlist from its pages
+cewl -d 2 -m 5 https://target-site &gt; site-words.txt   # if cewl installed; else scrape by hand</code></pre>
+<p><code>john --show hash.txt</code> prints cracked ones again when you lose track.</p>
+<h2 id="login-forms-and-services">Login forms and services</h2>
+<p>You have a username (admin?) and a login — brute-force it:</p>
+<pre><code class="language-sh"># HTTP POST form — read the real field names from Burp first!
+hydra -l admin -P ~/ctf/wordlists/rockyou.txt 10.10.10.5 http-post-form \
+  "/login:user=^USER^&amp;pass=^PASS^:incorrect"          # last part = the failure string
+
+# classic services
+hydra -l admin -P ~/ctf/wordlists/rockyou.txt 10.10.10.5 ssh   # also: ftp, smb, mysql
+hydra -l admin -P ~/ctf/wordlists/rockyou.txt 10.10.10.5 -t 4 rdp</code></pre>
+<p><code>-t 4</code> = 4 threads; keep it low for RDP/SSH or you lock accounts.
+<strong>Not on this laptop:</strong> hydra — it's in the repo (<code>sudo pacman -S --needed
+hydra</code>) or use the PC (GPU + hashcat lives there).</p>
+<h2 id="rules-of-thumb">Rules of thumb</h2>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Call</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MD5/SHA1, unsalted</td>
+<td>always try rockyou first — instant, wins constantly</td>
+</tr>
+<tr>
+<td>bcrypt/scrypt/PBKDF2</td>
+<td>rockyou straight only; if it misses in ~15 min, look for another path (the password is probably not crackable)</td>
+</tr>
+<tr>
+<td>/etc/shadow lines</td>
+<td>md5crypt/sha512crypt: <code>john shadow.txt --wordlist=rockyou</code></td>
+</tr>
+<tr>
+<td>zip with likely "infected"/common word</td>
+<td>fcrackzip quick pass before full john</td>
+</tr>
+<tr>
+<td>challenge text mentions a "password hint"</td>
+<td>write a custom mini-wordlist from the hint first — faster than rockyou</td>
+</tr>
+<tr>
+<td>Hashing looks like a website widget</td>
+<td>test candidates with <code>echo -n "guess" | md5sum</code> to confirm the format before firing john</td>
+</tr>
+</tbody>
+</table>
+<h2 id="wordlist-cheat-line">Wordlist cheat-line</h2>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the default</td>
+<td><code>~/ctf/wordlists/rockyou.txt</code></td>
+</tr>
+<tr>
+<td>fast pass (top few thousand)</td>
+<td><code>~/ctf/wordlists/seclists/Passwords/Common-Credentials/10-million-password-list-top-1000.txt</code></td>
+</tr>
+<tr>
+<td>mutations</td>
+<td><code>john --rules</code> (no extra list needed)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="where-to-look">Where to look</h2>
+<ul>
+<li><a href="../hacktricks/src/generic-hacking/brute-force.html">HackTricks — brute-force methodology (all services)</a></li>
+<li><a href="../awesome-ctf/README.html">awesome-ctf — cracking tool catalog</a></li>
+</ul>
+<h2 id="online-versions">Online versions</h2>
+<p>These work when you have internet; the links above work offline.</p>
+<ul>
+<li>HackTricks brute force: https://cloud.hacktricks.xyz/generic-methodologies-and-resources/brute-force</li>
+<li>hashcat example hashes (find your -m number): https://hashcat.net/wiki/doku.php?id=example_hashes</li>
+</ul>
+</body></html>
