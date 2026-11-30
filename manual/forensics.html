@@ -127,6 +127,22 @@ The task is "find out what happened" or "recover the hidden data".</p>
 <li>An archive that won't open? <code>7z x</code>, <code>unrar x</code> — often it's just
    renamed or has a mangled header (fix the magic bytes).</li>
 </ol>
+<h2 id="pcap-recipes-tshark-one-liners">pcap recipes (tshark one-liners)</h2>
+<div class="codehilite"><pre><span></span><code>tshark<span class="w"> </span>-r<span class="w"> </span>c.pcap<span class="w"> </span>-q<span class="w"> </span>-z<span class="w"> </span>follow,tcp,ascii,0<span class="w">     </span><span class="c1"># stream 0, readable — bump the number</span>
+tshark<span class="w"> </span>-r<span class="w"> </span>c.pcap<span class="w"> </span>-Y<span class="w"> </span><span class="s1">'http.request.method == POST'</span><span class="w"> </span>-T<span class="w"> </span>fields<span class="w"> </span>-e<span class="w"> </span>uri<span class="w"> </span>-e<span class="w"> </span>urlencoded-form.value<span class="w">   </span><span class="c1"># what got submitted</span>
+tshark<span class="w"> </span>-r<span class="w"> </span>c.pcap<span class="w"> </span>-Y<span class="w"> </span><span class="s1">'ftp.request.command == "PASS" || ftp.response.code == 230'</span><span class="w">   </span><span class="c1"># FTP logins in clear</span>
+tshark<span class="w"> </span>-r<span class="w"> </span>c.pcap<span class="w"> </span>-Y<span class="w"> </span>http.authorization<span class="w"> </span>-T<span class="w"> </span>fields<span class="w"> </span>-e<span class="w"> </span>http.authorization<span class="w">             </span><span class="c1"># Basic-auth blobs (base64)</span>
+tshark<span class="w"> </span>-r<span class="w"> </span>c.pcap<span class="w"> </span>-Y<span class="w"> </span>dns<span class="w"> </span>-T<span class="w"> </span>fields<span class="w"> </span>-e<span class="w"> </span>dns.qry.name<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span>-u<span class="w">                        </span><span class="c1"># DNS tunneling / exfil</span>
+</code></pre></div>
+
+<p>Weird capture types that appear in CTFs:</p>
+<ul>
+<li><strong>USB traffic</strong> (not network) → the keyboard-capture trick: each keypress
+  is a 8-byte packet, byte 1 is the HID code — full recipe:
+  <a href="../hacktricks/src/generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/usb-keystrokes.html">USB keystrokes</a></li>
+<li><strong>DNS-only capture</strong> with huge weird subdomains → data exfil:
+  <a href="../hacktricks/src/generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/dnscat-exfiltration.html">dnscat</a></li>
+</ul>
 <h2 id="your-tools">Your tools</h2>
 <table>
 <thead>
@@ -160,6 +176,9 @@ The task is "find out what happened" or "recover the hidden data".</p>
 </table>
 <p><strong>Not on this laptop:</strong> volatility (memory dumps), foremost. Memory
 forensics usually needs tools you don't have — try everything else first.</p>
+<ul>
+<li><a href="../hacktricks/src/generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wireshark-tricks.html">Wireshark tricks (filters that find things)</a></li>
+</ul>
 <h2 id="where-to-look">Where to look</h2>
 <ul>
 <li><a href="../hacktricks/src/generic-methodologies-and-resources/basic-forensic-methodology/index.html">HackTricks basic forensic methodology (start here)</a></li>
