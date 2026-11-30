@@ -113,6 +113,30 @@ that runs in a browser or speaks HTTP.</p>
 <ol start="4">
 <li>Check the classic vuln classes one by one — see "Where to look".</li>
 </ol>
+<h2 id="apis-graphql">APIs &amp; GraphQL</h2>
+<p>The target is an API (JSON responses, <code>/api/</code> paths) — the moves are a
+bit different:</p>
+<ol>
+<li>Find the documentation first — half the attack surface is listed there:</li>
+</ol>
+<p><code>sh
+   ffuf -u http://TARGET/FUZZ -w ~/ctf/wordlists/seclists/Discovery/Web-Content/raft-medium-files-lowercase.txt -mc 200
+   # common doc spots: /swagger.json  /openapi.json  /graphql  /api-docs</code></p>
+<ol start="2">
+<li>Fuzz API objects/methods with the API wordlists (not the generic ones):</li>
+</ol>
+<p><code>sh
+   ffuf -u http://TARGET/api/FUZZ -w ~/ctf/wordlists/seclists/Discovery/Web-Content/api/objects.txt
+   ffuf -u http://TARGET/api/users/FUZZ -w ~/ctf/wordlists/seclists/Discovery/Web-Content/api/actions-lowercase.txt</code></p>
+<ol start="3">
+<li>IDOR is the #1 API bug: change every ID/number you see in requests
+   (<code>/api/invoices/42</code> → <code>41</code>) in Burp — especially ones belonging to
+   <em>other</em> users.</li>
+<li>GraphQL endpoint? Run an introspection query (dump the whole schema),
+   then query hidden fields — the payloads page below has both ready-made.</li>
+<li>Swagger/OpenAPI found → feed every endpoint into Burp and replay each
+   with and without auth tokens.</li>
+</ol>
 <h2 id="your-tools">Your tools</h2>
 <table>
 <thead>
@@ -154,7 +178,14 @@ payload cookbook, or use the PC (its setup includes sqlmap/gobuster).</p>
 <li><a href="../payloads-all-the-things/File%20Inclusion/README.html">File inclusion (LFI/RFI)</a></li>
 <li><a href="../payloads-all-the-things/JSON%20Web%20Token/README.html">JWT attacks</a></li>
 <li><a href="../hacktricks/src/pentesting-web/index.html">HackTricks web pentesting (encyclopedia)</a></li>
-<li><a href="../hacktricks/src/pentesting-web/403-and-401-bypasses.html">403/401 bypasses</a></li>
+<li>
+<p><a href="../hacktricks/src/pentesting-web/403-and-401-bypasses.html">403/401 bypasses</a></p>
+</li>
+<li>
+<p><a href="../payloads-all-the-things/GraphQL%20Injection/README.html">GraphQL injection payloads</a></p>
+</li>
+<li><a href="../payloads-all-the-things/Insecure%20Direct%20Object%20References/index.html">IDOR (accessing other users' data)</a></li>
+<li><a href="../hacktricks/src/pentesting-web/graphql.html">HackTricks GraphQL</a></li>
 </ul>
 <h2 id="online-versions">Online versions</h2>
 <p>These work when you have internet; the links above work offline.</p>
