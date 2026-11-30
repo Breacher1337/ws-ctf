@@ -124,6 +124,25 @@ No server, no exploitation — just understanding.</p>
 <li>APK/Java? Use <code>unzip app.apk -d apk_out</code> and read the smali, or load
    the DEX in Ghidra.</li>
 </ol>
+<h2 id="r2-triage-workflow-tested-commands">r2 triage workflow (tested commands)</h2>
+<p>The "find the flag check" loop — strings, then who uses them, then read
+that function:</p>
+<div class="codehilite"><pre><span></span><code>r2<span class="w"> </span>-A<span class="w"> </span>target<span class="w">            </span><span class="c1"># analyze; wait for it</span>
+<span class="o">[</span>0x00000000<span class="o">]</span>&gt;<span class="w"> </span>izz~flag<span class="w">       </span><span class="c1"># search strings for flag/success/wrong — note the vaddr column</span>
+<span class="o">[</span>0x00000000<span class="o">]</span>&gt;<span class="w"> </span>axt<span class="w"> </span>@<span class="w"> </span>0x1234<span class="w">   </span><span class="c1"># xrefs: which functions reference that string</span>
+<span class="o">[</span>0x00000000<span class="o">]</span>&gt;<span class="w"> </span>pdf<span class="w"> </span>@<span class="w"> </span>fcn.0000c420<span class="w">   </span><span class="c1"># disassemble the referencing function</span>
+</code></pre></div>
+
+<p>Typical result: a <code>cmp</code> or a call to a <code>check</code>/<code>verify</code> function right
+before the success string is used. That comparison <em>is</em> the flag logic.</p>
+<ul>
+<li><code>izz~keyword</code> — grep all embedded strings (vaddr is column 2)</li>
+<li><code>axt @ &lt;vaddr&gt;</code> — who references it (verified against /usr/bin/ls)</li>
+<li><code>pdf @ &lt;func&gt;</code> — disassemble; <code>afl~ main</code> to list functions first</li>
+</ul>
+<p>In Ghidra it's the same loop with more comfort: Search → For Strings,
+double-click, then Listing window → right-click the reference → Show
+References, then read the decompiled C in the Decompile window.</p>
 <h2 id="your-tools">Your tools</h2>
 <table>
 <thead>
