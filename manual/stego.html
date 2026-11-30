@@ -130,6 +130,24 @@ like "hidden", "invisible", "secret". The flag is <em>inside</em> the media.</p>
    DTMF tones, morse.</p>
 </li>
 </ol>
+<h2 id="lsb-recipe-no-zsteg-needed">LSB recipe (no zsteg needed)</h2>
+<p>The most common PNG trick is data in the low bits. Tested recipe — R
+channel, row-major (the default zsteg would try first):</p>
+<div class="codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">PIL</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span>
+<span class="n">im</span> <span class="o">=</span> <span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s1">'secret.png'</span><span class="p">)</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s1">'RGB'</span><span class="p">)</span>
+<span class="n">bits</span> <span class="o">=</span> <span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&amp;</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">im</span><span class="o">.</span><span class="n">getdata</span><span class="p">())</span>    <span class="c1"># try [1] and [2] too</span>
+<span class="n">chars</span> <span class="o">=</span> <span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">chr</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">bits</span><span class="p">[</span><span class="n">i</span><span class="p">:</span><span class="n">i</span><span class="o">+</span><span class="mi">8</span><span class="p">],</span> <span class="mi">2</span><span class="p">))</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">bits</span><span class="p">),</span> <span class="mi">8</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">c</span> <span class="k">if</span> <span class="mi">32</span> <span class="o">&lt;=</span> <span class="nb">ord</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">127</span> <span class="k">else</span> <span class="s1">'.'</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">chars</span><span class="p">[:</span><span class="mi">300</span><span class="p">]))</span>
+</code></pre></div>
+
+<p>Readable text scrolling by = win. Nothing? Repeat with channel <code>[1]</code>
+(green) and <code>[2]</code> (blue), and try 8-bit groups read <em>column-major</em>.</p>
+<h2 id="spectrogram-recipe-audio">Spectrogram recipe (audio)</h2>
+<p>Flag drawn <em>inside</em> the sound — no audio player needed:</p>
+<div class="codehilite"><pre><span></span><code>ffmpeg<span class="w"> </span>-i<span class="w"> </span>mystery.wav<span class="w"> </span>-lavfi<span class="w"> </span><span class="s2">"showspectrumpic=s=1600x900"</span><span class="w"> </span>spec.png
+</code></pre></div>
+
+<p>Open <code>spec.png</code> — text or QR codes show up as shapes in the spectrum.</p>
 <h2 id="your-tools">Your tools</h2>
 <table>
 <thead>
