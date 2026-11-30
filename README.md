@@ -1,10 +1,16 @@
 # ws-ctf
 
-Offline CTF field manual: one start page, one mini-guide per problem
-category.
+CTF field manual: one start page, one mini-guide per problem category.
+
+Guides: unknown (triage), web, pwn, crypto, reversing, forensics,
+stego, privesc, recon, misc, and a tools inventory.
 
 Each guide: recognition cues → first moves (commands) → tools → where to
-look in the reference libraries.
+look in the reference libraries. Online versions linked at the bottom of
+each guide.
+
+- Browsable offline: clone or open `index.html`
+- Browsable online: https://breacher1337.github.io/ws-ctf/
 
 Note: the "Where to look" links inside the guides point into the full
 local reference site (HackTricks, PayloadsAllTheThings, GTFOBins, etc.),
