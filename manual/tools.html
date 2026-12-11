@@ -95,15 +95,20 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 .codehilite .vm { color: #BB60D5 } /* Name.Variable.Magic */
 .codehilite .il { color: #40A070 } /* Literal.Number.Integer.Long */</style></head><body>
 <nav class="up"><a href="../index.html">&#11013;&#65039; up one level</a> &nbsp;|&nbsp; <a href="../index.html">&#127968; all references</a></nav>
-<h1 id="tools-what-you-have-what-youre-missing">Tools — what you have, what you're missing</h1>
-<p>Inventory of this laptop (EndeavourOS/Arch) with install commands for
-the gaps. The venv is at <code>~/ctf/.venv</code> — <code>source ~/ctf/.venv/bin/activate</code>.</p>
-<p><strong>Toolbox library</strong>: run
-<code>toolbox/build-library.sh</code> on the laptop to generate
-<code>toolbox/LIBRARY.html</code> — every tool by category, installed vs
-missing, UI type, launch command. The generated files are personal system
-inventory (gitignored) — they live on the laptop, not in this repo.</p>
-<h2 id="installed-and-ready">Installed and ready</h2>
+<h1 id="tools-inventory-your-box-install-the-loadout">Tools — inventory your box, install the loadout</h1>
+<p>Two habits keep a CTF machine healthy: know what you have, and know
+what the standard loadout is. This page covers both. Nothing here is a
+statement about any particular machine — run the inventory yourself.</p>
+<p><strong>Inventory your machine</strong>: run
+<code>toolbox/build-library.sh</code> from a clone of this repo. It checks
+every tool in its catalog against the live system (<code>pacman -Q</code>,
+<code>command -v</code>) and generates a browsable catalog —
+<code>toolbox/LIBRARY.html</code> — with installed/missing status, UI type,
+and launch commands. The generated files are personal system inventory
+(gitignored) and stay local.</p>
+<h2 id="the-standard-ctf-loadout">The standard CTF loadout</h2>
+<p>What a well-equipped box looks like, by category. Use it as a checklist
+against your own inventory, not as a bragging list.</p>
 <table>
 <thead>
 <tr>
@@ -113,142 +118,43 @@ inventory (gitignored) — they live on the laptop, not in this repo.</p>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td>web</td>
-<td>burpsuite</td>
-<td>intercept/replay/fuzz HTTP</td>
-</tr>
-<tr>
-<td>web</td>
-<td>ffuf</td>
-<td>dir/param fuzzing (see wordlist lines in web/recon)</td>
-</tr>
-<tr>
-<td>recon</td>
-<td>nmap</td>
-<td>port/service scanning</td>
-</tr>
-<tr>
-<td>recon</td>
-<td>nc / socat</td>
-<td>raw network interaction</td>
-</tr>
-<tr>
-<td>reversing</td>
-<td>ghidra</td>
-<td>decompilation</td>
-</tr>
-<tr>
-<td>reversing</td>
-<td>radare2</td>
-<td>quick disassembly</td>
-</tr>
-<tr>
-<td>pwn</td>
-<td>gdb + pwndbg</td>
-<td>debugging, cyclic offsets</td>
-</tr>
-<tr>
-<td>pwn</td>
-<td>pwntools (.venv)</td>
-<td>exploits, ROP</td>
-</tr>
-<tr>
-<td>pwn</td>
-<td>ropper</td>
-<td>gadget hunting</td>
-</tr>
-<tr>
-<td>forensics</td>
-<td>wireshark / tshark</td>
-<td>pcap analysis</td>
-</tr>
-<tr>
-<td>forensics</td>
-<td>binwalk</td>
-<td>embedded file extraction</td>
-</tr>
-<tr>
-<td>forensics</td>
-<td>exiftool</td>
-<td>metadata</td>
-</tr>
-<tr>
-<td>stego</td>
-<td>steghide</td>
-<td>JPEG/BMP/WAV stego</td>
-</tr>
-<tr>
-<td>misc</td>
-<td>7z / unrar / openssl / smbclient</td>
-<td>formats and crypto ops</td>
-</tr>
-<tr>
-<td>python</td>
-<td>pycryptodome, gmpy2, sympy, z3, scapy, capstone, pillow</td>
-<td>crypto, network, pixels</td>
-</tr>
+<tr><td>web</td><td>burpsuite / zaproxy</td><td>intercept/replay/fuzz HTTP</td></tr>
+<tr><td>web</td><td>sqlmap</td><td>automatic SQLi</td></tr>
+<tr><td>web</td><td>ffuf</td><td>dir/param fuzzing</td></tr>
+<tr><td>recon</td><td>nmap</td><td>port/service scanning</td></tr>
+<tr><td>recon</td><td>nc / socat</td><td>raw network interaction</td></tr>
+<tr><td>reversing</td><td>ghidra</td><td>decompilation</td></tr>
+<tr><td>reversing</td><td>radare2</td><td>quick disassembly</td></tr>
+<tr><td>reversing</td><td>jadx / apktool</td><td>Android reversing</td></tr>
+<tr><td>pwn</td><td>gdb + pwndbg</td><td>debugging, cyclic offsets</td></tr>
+<tr><td>pwn</td><td>pwntools</td><td>exploits, ROP</td></tr>
+<tr><td>pwn</td><td>ropper / ROPgadget</td><td>gadget hunting</td></tr>
+<tr><td>crypto</td><td>hashcat / john</td><td>password cracking</td></tr>
+<tr><td>forensics</td><td>wireshark / tshark</td><td>pcap analysis</td></tr>
+<tr><td>forensics</td><td>volatility3</td><td>memory dumps</td></tr>
+<tr><td>forensics</td><td>binwalk / foremost</td><td>embedded file extraction</td></tr>
+<tr><td>forensics</td><td>exiftool</td><td>metadata</td></tr>
+<tr><td>stego</td><td>steghide / zsteg</td><td>JPEG/BMP/WAV and PNG-LSB stego</td></tr>
+<tr><td>bruteforce</td><td>hydra</td><td>login brute-forcing</td></tr>
+<tr><td>misc</td><td>7z / unrar / openssl / fcrackzip</td><td>formats and crypto ops</td></tr>
+<tr><td>python</td><td>pycryptodome, gmpy2, sympy, z3, scapy, capstone, pillow</td><td>crypto, network, pixels</td></tr>
 </tbody>
 </table>
-<h2 id="missing-install-when-you-need-them">Missing — install when you need them</h2>
-<div class="codehilite"><pre><span></span><code><span class="c1"># easiest wins (all in the official repos)</span>
-sudo<span class="w"> </span>pacman<span class="w"> </span>-S<span class="w"> </span>--needed<span class="w"> </span>sqlmap<span class="w"> </span>john<span class="w"> </span>hashcat<span class="w"> </span>volatility3<span class="w"> </span>foremost<span class="w"> </span>fcrackzip
+<h2 id="install-commands-arch">Install commands (Arch)</h2>
+<pre><code># core loadout (official repos)
+sudo pacman -S --needed zaproxy sqlmap ffuf nmap hashcat john volatility3 hydra     jadx testdisk python-pycryptodome sonic-visualiser audacity yara aircrack-ng
 
-<span class="c1"># AUR (needs yay)</span>
-yay<span class="w"> </span>-S<span class="w"> </span>--needed<span class="w"> </span>zsteg<span class="w"> </span>apktool<span class="w"> </span>jadx
-</code></pre></div>
+# wordlists and exploit archive
+sudo pacman -S --needed seclists exploitdb   # seclists via AUR if not in a mirror
 
-<table>
-<thead>
-<tr>
-<th>Gap</th>
-<th>Need it for</th>
-<th>Package</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>sqlmap</td>
-<td>automatic SQLi</td>
-<td><code>sqlmap</code></td>
-</tr>
-<tr>
-<td>hashcat / john</td>
-<td>password cracking</td>
-<td><code>hashcat</code>, <code>john</code></td>
-</tr>
-<tr>
-<td>zsteg</td>
-<td>PNG LSB stego (most common stego gap)</td>
-<td>AUR <code>zsteg</code></td>
-</tr>
-<tr>
-<td>volatility3</td>
-<td>memory dumps</td>
-<td><code>volatility3</code></td>
-</tr>
-<tr>
-<td>jadx / apktool</td>
-<td>Android reversing</td>
-<td>AUR <code>jadx</code>, AUR <code>apktool</code></td>
-</tr>
-<tr>
-<td>hydra</td>
-<td>brute-forcing logins</td>
-<td><code>hydra</code></td>
-</tr>
-<tr>
-<td>gobuster</td>
-<td>alt to ffuf (you have ffuf — usually don't need both)</td>
-<td><code>gobuster</code></td>
-</tr>
-</tbody>
-</table>
-<p>The PC (WSL2) setup installs sqlmap, gobuster, hydra, nikto, hashcat —
-use it for heavy cracking, it has the GPU.</p>
+# AUR (needs yay) — stego, mobile, fuzzing extras
+yay -S --needed zsteg apktool stegsolve python-oletools
+</code></pre>
+<p>Rule of thumb: install the loadout once, inventory after every install,
+and reach for the AUR only when a challenge category actually demands it.</p>
 <h2 id="where-to-look">Where to look</h2>
 <ul>
 <li><a href="../awesome-ctf/README.html">awesome-ctf — catalog of tools by purpose</a></li>
 <li><a href="../hacktricks/src/reversing/reversing-tools-basic-methods/index.html">Tool comparison &amp; more resources</a></li>
 </ul>
-</body></html>
+</body></html></html>
