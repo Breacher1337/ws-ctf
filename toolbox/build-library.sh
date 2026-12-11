@@ -13,12 +13,18 @@ nuclei|nuclei|Recon & Scanning|CLI|nuclei -u http://x|8,000+ templated vulnerabi
 masscan|masscan|Recon & Scanning|CLI|masscan -p80,443 10.0.0.0/8 --rate=1000|Internet-scale port scanning
 gobuster|gobuster|Recon & Scanning|CLI|gobuster dir -u http://x -w list|Directory/subdomain brute-forcing
 nikto|nikto|Recon & Scanning|CLI|nikto -h http://x|Classic web server scanner
+wafw00f|cmd:wafw00f|Recon & Scanning|CLI|wafw00f -a http://x|WAF fingerprinting (check before choosing sqlmap vs ghauri)
+arjun|cmd:arjun|Recon & Scanning|CLI|arjun -u http://x|Hidden GET/POST parameter discovery
+webtri|cmd:webtri|Recon & Scanning|CLI|webtri http://x|One-shot triage pipeline: WAF + nuclei + dir fuzz + params
 sqlmap|sqlmap|Injection & Exploitation|CLI|sqlmap -r request.txt --batch|Automated SQL injection and DB takeover
 Ghauri|ghauri|Injection & Exploitation|CLI|ghauri -u "http://x/?id=1"|Modern SQLi, often beats sqlmap behind WAFs
 commix|commix|Injection & Exploitation|CLI|commix -u "http://x/?ip=127.0.0.1"|OS command injection, sqlmap-like UX
 NoSQLMap|nosqlmap|Injection & Exploitation|TUI|nosqlmap|NoSQL (MongoDB etc.) injection automation
 jwt_tool|cmd:jwt_tool|Injection & Exploitation|CLI|python3 jwt_tool.py <token>|JWT tampering, cracking, forgery
-tplmap|cmd:tplmap|Injection & Exploitation|CLI|python3 tplmap.py -u http://x|Server-side template injection (SSTI)
+tplmap|cmd:tplmap|Injection & Exploitation|CLI|tplmap -u http://x|Server-side template injection (SSTI)
+dalfox|cmd:dalfox|Injection & Exploitation|CLI|dalfox url http://x|XSS scanner, param mining and blind XSS
+qsreplace|cmd:qsreplace|Injection & Exploitation|CLI|echo "http://x?a=1" \| qsreplace FUZZ|Swap every param value for a payload (URL pipeline glue)
+Gopherus|cmd:gopherus|Injection & Exploitation|CLI|gopherus --exploit redis|SSRF gopher:// payload generator (internal port attacks)
 Ghidra|ghidra|Reversing & Binary|GUI|ghidraRun|Disassembly + decompiler, the standard for binary RE
 radare2|radare2|Reversing & Binary|CLI|r2 -A ./binary|Scriptable reversing framework (r2, rabin2, rafind2)
 Cutter|cutter|Reversing & Binary|GUI|cutter|Qt GUI front-end for radare2/rizin
