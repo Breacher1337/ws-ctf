@@ -12,6 +12,10 @@ each guide.
 
 - Browsable offline: clone or open `index.html`
 - Browsable online: https://breacher1337.github.io/ws-ctf/
+- `toolbox/` — tool library generator (`build-library.sh`): checks the live
+  system and produces a categorized catalog of every CTF tool (installed vs
+  missing, UI type, launch command). The generated files are local-only
+  (gitignored) — personal system inventory stays off the repo.
 
 Note: the "Where to look" links inside the guides point into the full
 local reference site (HackTricks, PayloadsAllTheThings, GTFOBins, etc.),
