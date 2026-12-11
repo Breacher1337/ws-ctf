@@ -5,6 +5,7 @@
 
 CATALOG='Burp Suite|burpsuite|Web & Proxies|GUI|burpsuite|Web proxy: intercept, Repeater, Intruder (limited in Community)
 OWASP ZAP|zaproxy|Web & Proxies|GUI|zap-ctf <box-name> (or zaproxy)|Free Burp rival with active scanner, fuzzer, 12 CTF addons installed
+zap-ctf-browser|cmd:zap-ctf-browser|Web & Proxies|GUI|zap-ctf-browser (after zap-ctf <box>)|Disposable Firefox through ZAP: isolated profile, auto-proxy, trusted CA — wipe between challenges
 jSQL Injection|cmd:jsql|Web & Proxies|GUI|java -jar jsql-injection.jar|Point-and-click SQLi, Ghidra-style tree browsing of dumps
 Wireshark|wireshark-qt|Web & Proxies|GUI|wireshark|Packet capture analysis, protocol dissection, stream reassembly
 nmap|nmap|Recon & Scanning|CLI|nmap -sV -A -p- <target>|Port/service/OS scanning, NSE scripts
